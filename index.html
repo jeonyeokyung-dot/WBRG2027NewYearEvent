@@ -142,9 +142,6 @@ b,strong{font-weight:500}
 .pitem input{width:100%;padding:13px;border-radius:2px;border:1px solid var(--line);background:var(--white);color:var(--black);font-family:inherit;font-size:14.5px}
 .pitem input::placeholder{color:#aaa}
 .pitem input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
-.mission{padding:16px;border-left:3px solid var(--ps-a);margin-bottom:20px}
-.mission .lbl{font-size:10.5px;letter-spacing:.1em;margin-bottom:8px;font-weight:500;color:var(--ps-a)}
-.mission p{margin:0;font-size:14.5px;line-height:1.6}
 .copy{width:100%;padding:16px;border-radius:2px;border:0;background:var(--blue);color:var(--white);font-family:inherit;font-size:14.5px;font-weight:500;cursor:pointer}
 .copy:active{opacity:.85}
 .copy.done{background:var(--ps-a)}
@@ -157,29 +154,33 @@ b,strong{font-weight:500}
 <div class="step" id="s3">
   <div class="card">
     <div class="pitchwrap">
-      <svg class="pitch" viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="축구장 포지션">
-        <rect x="10" y="10" width="300" height="160" fill="#4C7683"/>
+      <svg class="pitch" viewBox="0 0 320 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="야구장 포지션">
+        <path d="M30,178 A135,135 0 0 1 290,178 Z" fill="#4C7683"/>
         <g fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.3">
-          <rect x="10" y="10" width="300" height="160"/>
-          <line x1="160" y1="10" x2="160" y2="170"/>
-          <circle cx="160" cy="90" r="24"/>
-          <rect x="10" y="50" width="40" height="80"/>
-          <rect x="270" y="50" width="40" height="80"/>
-          <rect x="10" y="72" width="14" height="36"/>
-          <rect x="296" y="72" width="14" height="36"/>
+          <path d="M30,178 A135,135 0 0 1 290,178"/>
+          <polygon points="160,172 218,112 160,52 102,112"/>
+          <path d="M122,150 A54,54 0 0 0 198,150" stroke-opacity=".35"/>
+        </g>
+        <g fill="#FFFFFF" fill-opacity=".9">
+          <rect x="156" y="168" width="8" height="8"/><rect x="214" y="108" width="8" height="8"/>
+          <rect x="156" y="48" width="8" height="8"/><rect x="98" y="108" width="8" height="8"/>
+          <circle cx="160" cy="112" r="9" fill="#FFFFFF" fill-opacity=".22"/>
         </g>
         <g id="marks">
-          <g data-p="GK"><circle class="pm" cx="30" cy="90" r="13"/><text class="pt" x="30" y="93.5" text-anchor="middle">GK</text></g>
-          <g data-p="DF"><circle class="pm" cx="78" cy="90" r="13"/><text class="pt" x="78" y="93.5" text-anchor="middle">DF</text></g>
-          <g data-p="MF"><circle class="pm" cx="150" cy="90" r="13"/><text class="pt" x="150" y="93.5" text-anchor="middle">MF</text></g>
-          <g data-p="WG"><circle class="pm" cx="208" cy="36" r="13"/><text class="pt" x="208" y="39.5" text-anchor="middle">WG</text></g>
-          <g data-p="FW"><circle class="pm" cx="266" cy="90" r="13"/><text class="pt" x="266" y="93.5" text-anchor="middle">FW</text></g>
+          <g data-p="FW"><circle class="pm" cx="160" cy="112" r="13"/><text class="pt" x="160" y="115.5" text-anchor="middle">SP</text></g>
+          <g data-p="MF"><circle class="pm" cx="160" cy="190" r="13"/><text class="pt" x="160" y="193.5" text-anchor="middle">C</text></g>
+          <g data-p="DF"><circle class="pm" cx="118" cy="80" r="13"/><text class="pt" x="118" y="83.5" text-anchor="middle">SS</text></g>
+          <g data-p="WG"><circle class="pm" cx="120" cy="172" r="13"/><text class="pt" x="120" y="175.5" text-anchor="middle">LO</text></g>
+        </g>
+        <g data-p="GK">
+          <rect x="190" y="198" width="120" height="26" fill="#F0F0F0"/>
+          <text class="plabel" x="200" y="214">불펜</text>
+          <circle class="pm" cx="248" cy="211" r="9"/>
+          <text class="pt" x="248" y="214" text-anchor="middle" style="font-size:7px">CP</text>
         </g>
         <g data-p="CM" id="cmmark">
-          <rect x="126" y="180" width="68" height="26" fill="#F0F0F0"/>
-          <circle class="pm" cx="144" cy="193" r="9"/>
-          <text class="pt" x="144" y="196" text-anchor="middle" style="font-size:7.5px">TV</text>
-          <text class="plabel" x="158" y="196">중계석</text>
+          <circle class="pm" cx="284" cy="211" r="9"/>
+          <text class="pt" x="284" y="214" text-anchor="middle" style="font-size:7px">BP</text>
         </g>
       </svg>
     </div>
@@ -219,12 +220,14 @@ b,strong{font-weight:500}
 
     <div class="sect">2027 PLANNING</div>
     <div class="plan">
-      <div class="hint">내 포지션과 기운을 보고 뽑은 처방입니다. <b>더할 것 하나, 뺄 것 하나를 고르면</b> 올해의 한 문장이 완성되고, 그대로 Copilot 프롬프트에 들어갑니다.</div>
+      <div class="hint">업무 / 몸 / 마음 세 가지를 하나씩 고르면 포스트잇 3장이 됩니다. 고른 내용은 그대로 아래 AI 프롬프트에 들어갑니다.</div>
       <div id="planlist"></div>
     </div>
-    <div class="mission"><div class="lbl">2027 RANDOM MISSION</div><p id="mission"></p></div>
-    <button class="copy" id="copy">내 Copilot 프롬프트 복사하기</button>
-    <div class="copyhint">Copilot에 붙여넣으면 내 정기 회의를 뽑아 성향에 맞는 계획을 짜줍니다. 캘린더를 못 읽어도 계획 부분은 나옵니다.</div>
+    <div class="sect" style="margin-top:4px">AI SKILL 2가지</div>
+    <button class="copy" id="copy">1. 업무 계획 프롬프트 복사</button>
+    <div class="copyhint">Outlook 정기 회의를 뽑아 업무 계획을 짜줍니다. year end conversion 결과와 goal setting 초안을 붙여넣는 자리도 있습니다.</div>
+    <button class="copy" id="copy2" style="margin-top:14px;background:var(--ps-a)">2. 몸·마음 루틴 프롬프트 복사</button>
+    <div class="copyhint">고른 습관을 주간 루틴으로 만들고, 캘린더 리마인더까지 제안해 줍니다.</div>
   </div>
   <button class="again" id="again">다시 하기</button>
 </div>
@@ -242,11 +245,11 @@ var BR=["자","축","인","묘","진","사","오","미","신","유","술","해"]
 var BRH=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
 var STEM_EL=["wood","wood","fire","fire","earth","earth","metal","metal","water","water"];
 var EL={
- wood:{ch:"木",n:"목(木) 기운",c:"#4C7683",pq:"올해 새로 벌일 것 딱 하나만 고른다면?",cut:["새로 벌이는 일 하나 참기","안 될 것 같은 일 하나 접기","동시에 굴리는 일의 개수 줄이기"]},
- fire:{ch:"火",n:"화(火) 기운",c:"#E54747",pq:"올해 속도를 늦춰야 할 일 하나는?",cut:["즉답하던 메시지에 한 박자 쉬기","상반기에 몰린 일정 하나 덜어내기","감정이 올라올 때 바로 답장하지 않기"]},
- earth:{ch:"土",n:"토(土) 기운",c:"#779CA8",pq:"올해 내가 안 받쳐도 되는 일 하나는?",cut:["내가 안 받쳐도 되는 일 하나 놓기","다 참석하던 자리 하나 빠지기","올해 부탁 하나는 거절하기"]},
- metal:{ch:"金",n:"금(金) 기운",c:"#000000",pq:"올해 끊어낼 것 하나는?",cut:["끝까지 다듬던 자료 하나 80%에서 보내기","혼자 결정하던 것 하나 같이 논의하기","내 기준에 조금 안 맞아도 넘어가 주기"]},
- water:{ch:"水",n:"수(水) 기운",c:"#024AD8",pq:"머릿속에만 있는 것 중 올해 꺼내놓을 것 하나는?",cut:["머릿속에만 두던 것 하나 꺼내기","정리할 시간을 줄이고 먼저 말하기","혼자 판단하던 것 하나 물어보기"]}
+ wood:{ch:"木",n:"목(木) 기운",c:"#4C7683",pq:"올해 새로 벌일 것 딱 하나만 고른다면?",cut:["새로 벌이는 일 하나 참기","안 될 것 같은 일 하나 접기","동시에 굴리는 일의 개수 줄이기"],body:["계단으로 한 층은 걸어 올라가기", "점심 먹고 10분 걷기", "아침에 5분 스트레칭"],mind:["올해 읽을 책 한 권 정하기", "주 1회는 일 얘기 없는 대화 갖기", "새로 배울 것 하나 정하기"]},
+ fire:{ch:"火",n:"화(火) 기운",c:"#E54747",pq:"올해 속도를 늦춰야 할 일 하나는?",cut:["즉답하던 메시지에 한 박자 쉬기","상반기에 몰린 일정 하나 덜어내기","감정이 올라올 때 바로 답장하지 않기"],body:["밤에 화면 끄는 시간 정해두기", "커피 마지막 시간 정해두기", "주 1회는 땀 흘리는 운동"],mind:["올해 읽을 책 한 권 정하기", "퇴근 후 알림 끄는 시간 정하기", "화날 때 한 박자 쉬는 나만의 신호 만들기"]},
+ earth:{ch:"土",n:"토(土) 기운",c:"#779CA8",pq:"올해 내가 안 받쳐도 되는 일 하나는?",cut:["내가 안 받쳐도 되는 일 하나 놓기","다 참석하던 자리 하나 빠지기","올해 부탁 하나는 거절하기"],body:["1시간마다 자리에서 일어나기", "점심은 자리 말고 다른 데서 먹기", "주말 중 하루는 몸 쓰는 일정 넣기"],mind:["올해 읽을 책 한 권 정하기", "거절하는 연습 올해 한 번", "혼자 있는 시간 주 1회 확보하기"]},
+ metal:{ch:"金",n:"금(金) 기운",c:"#000000",pq:"올해 끊어낼 것 하나는?",cut:["끝까지 다듬던 자료 하나 80%에서 보내기","혼자 결정하던 것 하나 같이 논의하기","내 기준에 조금 안 맞아도 넘어가 주기"],body:["하루 한 번 창문 열고 크게 숨쉬기", "어깨 펴는 스트레칭 하루 1분", "주 3회는 계단 이용"],mind:["올해 읽을 책 한 권 정하기", "나한테 덜 엄격해지는 연습", "잘한 일만 적는 메모 만들기"]},
+ water:{ch:"水",n:"수(水) 기운",c:"#024AD8",pq:"머릿속에만 있는 것 중 올해 꺼내놓을 것 하나는?",cut:["머릿속에만 두던 것 하나 꺼내기","정리할 시간을 줄이고 먼저 말하기","혼자 판단하던 것 하나 물어보기"],body:["물 마시는 시간 알람으로 정해두기", "취침 시간 30분 앞당기기", "주말 중 하루는 일찍 자기"],mind:["올해 읽을 책 한 권 정하기", "생각을 글로 꺼내보기 (메모든 일기든)", "주 1회는 사람 만나기"]}
 };
 var ILGAN=[
  "곧게 뻗는 큰 나무. 방향이 정해지면 잘 안 꺾입니다.",
@@ -269,13 +272,13 @@ var YEAR2027={
 };
 var MERGE={
  wood:{FW:"벌이는 기운인데 끝내는 자리에 있습니다. 올해는 새로 벌이지 말고, 벌여둔 것 하나를 끝내는 해로 잡으세요.",
-  MF:"뻗는 기운에 연결하는 역할. 판을 키우기 좋은 해지만, 키운 판을 받칠 사람을 먼저 구해두세요.",
-  DF:"기운은 나아가려는데 역할은 막는 쪽입니다. 올해 한 번은 직접 치고 나가보세요.",
+  MF:"뻗는 기운에 사인 내는 자리. 판을 키우기 좋은 해지만, 키운 판을 받칠 사람을 먼저 구해두세요.",
+  DF:"기운은 나아가려는데 자리는 막는 쪽입니다. 올해 한 번은 직접 치고 나가보세요.",
   GK:"뻗는 기운이 수습하는 자리에 갇혔습니다. 불 끄는 일 말고 내가 세운 일을 하나 만드세요.",
   WG:"기운과 역할이 같은 방향입니다. 가장 빨리 나가는 해인데, 벌인 것의 개수가 문제가 됩니다.",
   CM:"뻗는 기운인데 관망하는 자리입니다. 보던 것 중 하나를 직접 해보는 게 맞습니다."},
  fire:{FW:"기운과 역할이 같은 방향입니다. 성과는 확실한데, 상반기에 다 태우지 않도록 하세요.",
-  MF:"뜨거운 기운이 조율 자리에 있습니다. 밀어붙이기보다 속도를 조절해 주는 쪽에서 평가가 납니다.",
+  MF:"뜨거운 기운이 사인 내는 자리에 있습니다. 밀어붙이기보다 속도를 조절해 주는 쪽에서 평가가 납니다.",
   DF:"기운은 앞으로, 역할은 뒤에서. 리스크를 지적하는 데서 끝내지 말고 대안까지 같이 내세요.",
   GK:"빠른 기운에 수습 역할이라 올해 제일 바쁩니다. 안 받을 일을 정하지 않으면 한 해가 다 갑니다.",
   WG:"불에 기름입니다. 시작은 압도적인데, 마무리할 사람을 옆에 붙여두세요.",
@@ -284,79 +287,79 @@ var MERGE={
   MF:"기운과 역할이 같은 방향입니다. 중심에 설 일이 많아지는데, 모든 자리에 다 있을 필요는 없습니다.",
   DF:"안정 위에 안정입니다. 지키는 건 잘 되는데, 새로 시도한 게 하나도 없을 위험이 있습니다.",
   GK:"받치는 기운에 막는 역할이라 신뢰는 쌓입니다. 쌓인 신뢰를 내 성과로 바꿔 말하는 연습을 하세요.",
-  WG:"안정된 기운에 돌파 역할. 무리한 확장보다 한 라인만 깊게 파는 게 맞습니다.",
+  WG:"안정된 기운에 선두 타석. 무리한 확장보다 한 라인만 깊게 파는 게 맞습니다.",
   CM:"받치는 기운에 관망 자리. 의견을 묻기 전에 먼저 말하는 쪽으로 한 발 나오세요."},
  metal:{FW:"기운과 역할이 같은 방향입니다. 끝내는 힘이 가장 강한데, 혼자 끝내면 아무도 모릅니다.",
-  MF:"결단하는 기운에 조율 역할. 애매하게 끌던 안건을 정리하는 데서 성과가 납니다.",
+  MF:"결단하는 기운에 사인 내는 자리. 애매하게 끌던 안건을 정리하는 데서 성과가 납니다.",
   DF:"정리하는 기운에 방어 역할. 리스크 관리는 최상인데, 공개하는 타이밍이 늘 늦습니다.",
   GK:"단단한 기운에 수습 역할. 터진 뒤가 아니라 터지기 전에 쓸 장치를 하나 만드세요.",
-  WG:"끊는 기운에 벌이는 역할이라 안에서 부딪힙니다. 시작할 것과 접을 것을 같은 날 정하세요.",
-  CM:"정리하는 기운에 분석 자리. 본 것을 문서로 남기면 그게 그대로 성과가 됩니다."},
+  WG:"끊는 기운에 벌이는 자리라 안에서 부딪힙니다. 시작할 것과 접을 것을 같은 날 정하세요.",
+  CM:"정리하는 기운에 준비하는 자리. 본 것을 문서로 남기면 그게 그대로 성과가 됩니다."},
  water:{FW:"깊은 기운에 마무리 역할. 결과 자체보다 그 과정을 설명하는 데서 인정받습니다.",
-  MF:"넓게 보는 기운에 연결 역할이라 궁합이 좋습니다. 구조를 바꾸는 제안을 하기 좋은 해입니다.",
+  MF:"넓게 보는 기운에 사인 내는 자리라 궁합이 좋습니다. 구조를 바꾸는 제안을 하기 좋은 해입니다.",
   DF:"신중한 기운에 신중한 역할. 보는 눈은 최고인데, 말하지 않으면 없는 것과 같습니다.",
   GK:"흐르는 기운에 막는 역할. 즉시 대응보다 패턴을 찾아 근본을 고치는 쪽이 맞습니다.",
-  WG:"깊은 기운에 돌파 역할. 남들이 안 보는 쪽으로 치고 나갈 때 가장 잘 풀립니다.",
+  WG:"깊은 기운에 선두 타석. 남들이 안 보는 쪽으로 치고 나갈 때 가장 잘 풀립니다.",
   CM:"기운과 자리가 같은 방향입니다. 가장 정확하게 보는 사람인데, 그 말을 들을 사람은 본인이 찾아야 합니다."}
 };
 var Q=[
  {t:"금요일 저녁 6시. 월요일 아침 보고용 자료를 새로 만들라는 연락이 왔다.",a:["주말 일정표부터 짠다","일단 노트북부터 연다"]},
- {t:"예산도 인력도 없는 프로젝트의 오너가 됐다.",a:["안 되는 이유를 정리해서 먼저 올린다","되는 것부터 일단 시작한다"]},
+ {t:"예산도 인력도 없는 프로젝트의 오너가 됐다.",a:["리스크와 제약부터 정리해서 올린다","되는 것부터 일단 시작한다"]},
  {t:"내 담당도 아닌 일에서 사고가 터졌는데, 원인을 아는 사람이 나뿐이다.",a:["조용히 내가 먼저 고쳐본다","바로 단톡에 올린다"]},
  {t:"회식 자리. 옆자리에 한 번도 말 섞어본 적 없는 임원이 앉았다.",a:["조용히 밥만 먹는다","먼저 말을 건다"]},
  {t:"내일 아침 발표인데 데이터에 구멍이 하나 보인다.",a:["밤을 새워서 메우고 간다","구멍을 먼저 밝히고 그대로 간다"]},
- {t:"상사가 '대충이라도 좋으니 지금 보내줘'라고 했다.",a:["그래도 다듬어서 보낸다","진짜 대충 보낸다"]},
- {t:"연말 평가 시즌. 올해 내가 한 일을 정리해서 내라고 한다.",a:["숫자까지 정리해서 제출한다","뭘 했는지부터 기억이 안 난다"]},
- {t:"회의가 30분째 산으로 가고 있다.",a:["내가 끊고 정리한다","끝날 때까지 기다린다"]},
+ {t:"상사가 '대충이라도 좋으니 지금 보내줘'라고 했다.",a:["그래도 다듬어서 보낸다","말한 대로 지금 바로 보낸다"]},
+ {t:"연말 평가 시즌. 올해 내가 한 일을 정리해서 내라고 한다.",a:["숫자까지 정리해서 제출한다","연초에 세운 목표가 뭐였는지부터 찾는다"]},
+ {t:"회의가 30분째 산으로 가고 있다.",a:["내가 끊고 정리한다","흐름을 보다가 끝에 한 번 정리한다"]},
  {t:"새 시스템이 도입됐는데 교육은 없다.",a:["매뉴얼 찾거나 아는 사람에게 물어본다","일단 눌러본다"]},
  {t:"새해 첫 출근날, 올해 계획을 세우라고 한다.",a:["월별 마일스톤까지 다 적는다","키워드 세 개면 충분하다"]}
 ];
 var POS={
- FW:{n:"공격수",ab:"FW",c:"#E54747",tb:1,
+ FW:{n:"선발 투수",ab:"SP",c:"#E54747",tb:1,
   think:"다른 사람 손 타기 전에 내가 다 끝내야겠다",
-  d:"결과로 증명하는 사람. 맡기면 조용히 끝나 있고, 숫자로 돌아옵니다.",
+  d:"경기 초반부터 혼자 책임지는 사람. 맡기면 조용히 끝나 있고, 숫자로 돌아옵니다.",
   s:"마무리. 일을 끝까지 들고 갑니다",
-  w:"패스는 거의 안 줍니다. 캘린더는 비어 보이는데 실제로는 꽉 차 있습니다.",
+  w:"교체를 싫어합니다. 캘린더는 비어 보이는데 실제로는 꽉 차 있습니다.",
   add:["올해 한 건은 통째로 남에게 넘기기","내 성과를 분기에 한 번은 공개된 자리에서 말하기","혼자 하던 일 하나에 파트너 붙이기"],
   one:"혼자 끝내기보다 같이 끝내는 해"},
- MF:{n:"미드필더",ab:"MF",c:"#024AD8",tb:2,
+ MF:{n:"포수",ab:"C",c:"#024AD8",tb:2,
   think:"오너랑 R&R부터 안 정하면 이거 한 발짝도 못 나간다",
-  d:"판을 읽고 연결하는 사람. 공도 사람도 여기를 거쳐 갑니다.",
+  d:"혼자 반대편을 보고 앉아 경기 전체를 읽는 사람. 사인은 여기서 나갑니다.",
   s:"복잡한 일을 돌아가게 만듭니다",
   w:"회의를 줄이자는 회의를 잡을 수 있습니다.",
   add:["정기 회의 하나 없애거나 참석 그만두기","조율만 하던 일 하나를 직접 맡아보기","판 짜는 역할 하나를 다른 사람에게 넘기기"],
   one:"판을 짜기보다 하나를 직접 맡는 해"},
- DF:{n:"수비수",ab:"DF",c:"#000000",tb:3,
+ DF:{n:"유격수",ab:"SS",c:"#000000",tb:3,
   think:"이거 지금 이대로 가면 3월에 100% 터진다. 나는 분명히 말했다",
-  d:"사고가 나기 전에 먼저 보이는 사람. 일정과 리스크를 같이 봅니다.",
+  d:"가장 많은 타구가 오는 자리. 사고가 나기 전에 먼저 보입니다.",
   s:"리스크를 가장 먼저 발견합니다",
   w:"계획이 완벽해질 때까지 아무도 그 계획의 존재를 모릅니다.",
   add:["완성 안 된 상태로 한 번 공유해보기","리스크를 지적할 때 대안 하나 같이 내기","분기에 한 번은 내가 먼저 제안하기"],
   one:"완성보다 공개가 먼저인 해"},
- GK:{n:"골키퍼",ab:"GK",c:"#4C7683",tb:4,
+ GK:{n:"마무리 투수",ab:"CP",c:"#4C7683",tb:4,
   think:"다들 신나 보이네. 저거 터지면 결국 나한테 온다",
-  d:"급한 불을 가장 빨리 끄는 사람. 터졌을 때 제일 먼저 찾게 됩니다.",
+  d:"9회에 불 끄러 나오는 사람. 터졌을 때 제일 먼저 찾게 됩니다.",
   s:"순간 대응력",
   w:"급한 일이 하나도 없으면 오히려 불안해집니다.",
   add:["급하지 않지만 중요한 일 하나에 시간 고정 배정","반복되는 사고를 미리 막는 장치 하나 만들기","올해 안 받을 일의 기준 정해두기"],
   one:"불 끄기보다 불을 막는 해"},
- WG:{n:"윙어",ab:"WG",c:"#FF7272",tb:5,
+ WG:{n:"1번 타자",ab:"LO",c:"#FF7272",tb:5,
   think:"계획은 하면서 세우는 거지. 일단 지르자",
-  d:"멈춰 있던 판을 움직이는 사람. 시작은 대체로 여기서 납니다.",
+  d:"첫 타석에서 흐름을 만드는 사람. 시작은 대체로 여기서 납니다.",
   s:"시작을 만듭니다",
   w:"올해 시작한 일의 개수를 세어본 적이 없습니다.",
   add:["작년부터 끌고 온 일 하나 올해 안에 끝내기","새로 시작할 때 마무리할 사람 먼저 정하기","벌여놓은 일 목록을 분기마다 한 번 세어보기"],
   one:"벌이기보다 끝내는 해"},
- CM:{n:"해설위원",ab:"TV",c:"#779CA8",tb:6,
-  think:"오 재밌겠다. 누가 맡는지 보자. 나만 아니면 돼",
-  d:"판을 가장 정확히 읽는 사람. 다만 그라운드에는 안 들어갑니다. 상황 파악은 이 사람이 제일 빠릅니다.",
+ CM:{n:"불펜 포수",ab:"BP",c:"#779CA8",tb:6,
+  think:"오 재밌겠다. 근데 나는 여기서 공만 받을게",
+  d:"경기 내내 준비는 가장 많이 하는데 그라운드에는 안 올라가는 사람. 상황 파악은 이 사람이 제일 빠릅니다.",
   s:"흐름을 읽는 눈. 물어보면 다 알고 있습니다",
   w:"리더 시켜준다고 하면 도망갑니다.",
   add:["올해 한 번은 먼저 손 들고 맡아보기","보고만 있던 것 하나를 문서로 남기기","회의에서 먼저 의견 꺼내기, 분기 1회"],
-  one:"보기만 하기보다 한 번 뛰는 해"}
+  one:"준비만 하기보다 한 번 올라가는 해"}
 };
 var POSKEYS=["FW","MF","DF","GK","WG","CM"];
-var SCORE=[[{"DF":2,"MF":1},{"FW":2,"WG":1,"GK":2}],[{"DF":2,"CM":1,"MF":1},{"WG":2,"FW":1}],[{"FW":2,"GK":2},{"MF":1,"CM":3,"WG":1}],[{"CM":2,"DF":1,"FW":1},{"MF":2,"WG":1}],[{"DF":2,"FW":1,"GK":1},{"WG":1,"MF":2,"CM":2}],[{"DF":2,"GK":4,"CM":1},{"WG":2,"FW":1,"MF":2}],[{"DF":2,"FW":1,"MF":2},{"WG":3,"CM":1}],[{"MF":2,"FW":3},{"CM":2,"GK":1,"DF":1}],[{"DF":1,"GK":2},{"WG":2,"FW":1,"CM":1}]];
+var SCORE=[[{"DF":2,"MF":2},{"FW":3,"WG":1,"GK":2}],[{"DF":2,"CM":2,"MF":1},{"WG":2,"FW":2}],[{"FW":1,"GK":2,"DF":1},{"MF":2,"WG":1,"CM":1}],[{"CM":3,"DF":1,"FW":1},{"MF":3,"WG":2}],[{"DF":1,"GK":4},{"WG":2,"CM":1}],[{"DF":2,"GK":2},{"WG":2,"FW":2}],[{"DF":2,"FW":1,"MF":1},{"WG":2,"CM":2}],[{"MF":2,"FW":1},{"CM":2,"GK":2}],[{"DF":2,"MF":1},{"WG":1,"FW":2,"CM":2}]];
 var STYLE={
  D:{n:"디테일형",d:"월별로 쪼개야 직성이 풀리는 쪽",
   ask:"월 단위 체크리스트로 만들어 주세요. 항목마다 마감일과 '완료' 판단 기준을 한 줄씩 붙여 주세요. 항목이 너무 많아지면 제가 지치니까 한 달에 3개를 넘기지 마세요."},
@@ -364,27 +367,13 @@ var STYLE={
   ask:"분기별로 딱 한 문장씩, 총 4문장으로 만들어 주세요. 세부 할 일 목록은 넣지 마세요. 대신 각 분기 시작 주에 스스로에게 던질 질문을 하나씩 붙여 주세요."}
 };
 var TABLE={
- 1:{s:"공격수 테이블",c:"#E54747",of:5},
- 2:{s:"미드필더 테이블",c:"#024AD8",of:6},
- 3:{s:"수비수 테이블",c:"#000000",of:4},
- 4:{s:"골키퍼 테이블",c:"#4C7683",of:3},
- 5:{s:"윙어 테이블",c:"#FF7272",of:1},
- 6:{s:"해설위원 테이블",c:"#779CA8",of:2}
+ 1:{s:"선발 투수 테이블",c:"#E54747",of:5},
+ 2:{s:"포수 테이블",c:"#024AD8",of:6},
+ 3:{s:"유격수 테이블",c:"#000000",of:4},
+ 4:{s:"마무리 투수 테이블",c:"#4C7683",of:3},
+ 5:{s:"1번 타자 테이블",c:"#FF7272",of:1},
+ 6:{s:"불펜 포수 테이블",c:"#779CA8",of:2}
 };
-var MISSION=[
-"아직 같이 일해본 적 없는 사람과 점심 한 번",
-"회의에서 질문 먼저 던지기, 올해 3번",
-"고마웠던 사람에게 메시지 보내기",
-"안 가본 층에 가서 커피 마시기",
-"새로 배운 것 하나를 팀에 공유하기",
-"1년 동안 안 쓴 물건 10개 비우기",
-"다른 팀 사람에게 그 팀 일 물어보기",
-"칭찬은 한 번쯤 공개된 자리에서",
-"올해 한 번은 먼저 손 들고 맡아보기",
-"점심시간에 밖으로 10분 걷기, 주 1회",
-"평소 안 쓰던 도구 하나 업무에 써보기",
-"같은 테이블 사람 이름 다 외우고 가기"
-];
 
 function dayPillar(y,m,d){
   var days=Math.floor(Date.UTC(y,m-1,d)/86400000);
@@ -398,7 +387,7 @@ function step(n){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-var birth=null,ans=[],qi=0,cur=null,curEl=null,curStyle=null,curMission='',curMerge='',curPlanQ=[];
+var birth=null,ans=[],qi=0,cur=null,curEl=null,curStyle=null,curMerge='',curPlanQ=[];
 
 document.getElementById('go1').addEventListener('click',function(){
   var y=parseInt(document.getElementById('by').value,10),
@@ -445,12 +434,11 @@ function finish(){
   var pk=tied.length===1?tied[0]:tied[h%tied.length];
   var p=POS[pk],tb=TABLE[p.tb];cur=p;
   curStyle=STYLE[ans[9]===0?'D':'B'];
-  curMission=MISSION[h%MISSION.length];
 
   document.documentElement.style.setProperty('--pc',p.c);
   var ms=document.querySelectorAll('[data-p]');
   for(var j=0;j<ms.length;j++){
-    var g=ms[j],isCM=g.getAttribute('data-p')==='CM',on=g.getAttribute('data-p')===pk,c=g.querySelector('.pm');
+    var dp2=ms[j].getAttribute('data-p'),g=ms[j],isCM=(dp2==='CM'||dp2==='GK'),on=dp2===pk,c=g.querySelector('.pm');
     if(on){c.classList.add('on');c.setAttribute('r',isCM?'11':'18')}
     else{c.classList.remove('on');c.setAttribute('r',isCM?'9':'13')}
   }
@@ -463,7 +451,7 @@ function finish(){
   document.getElementById('pstyle').textContent=curStyle.n+' - '+curStyle.d;
   document.getElementById('warn').textContent=p.w;
 
-  var plan=[{tag:"① 올해 더할 것",q:"내 포지션 처방입니다. 하나 고르세요.",opts:p.add}];
+  var plan=[{tag:"① 업무",q:"내 포지션 처방입니다. 하나 고르세요.",opts:p.add}];
   if(birth){
     var dp=dayPillar(birth.y,birth.m,birth.d),e=STEM_EL[dp.stem],el=EL[e];curEl=el;curMerge=MERGE[e][pk];
     document.getElementById('sajuwrap').style.display='';
@@ -473,13 +461,15 @@ function finish(){
     document.getElementById('elline').textContent=ILGAN[dp.stem];
     document.getElementById('mergeline').textContent=curMerge;
     document.getElementById('yrline').textContent=YEAR2027[e];
-    plan.push({tag:"② 올해 뺄 것",q:"타고난 "+el.n+"에 맞춘 처방입니다. 하나 고르세요.",opts:el.cut});
+    plan.push({tag:"② 몸",q:"타고난 "+el.n+"에 맞춘 처방입니다. 하나 고르세요.",opts:el.body});
+    plan.push({tag:"③ 마음",q:"올해 마음 쪽으로 챙길 것 하나를 고르세요.",opts:el.mind});
   }else{
     document.getElementById('sajuwrap').style.display='none';
     curEl=null;curMerge='';
-    plan.push({tag:"② 올해 뺄 것",q:"더하기만 하면 계획은 안 지켜집니다. 하나 고르세요.",opts:["동시에 굴리는 일의 개수 줄이기","다 참석하던 자리 하나 빠지기","올해 부탁 하나는 거절하기"]});
+    plan.push({tag:"② 몸",q:"올해 몸 쪽으로 챙길 것 하나를 고르세요.",opts:["계단으로 한 층은 걸어 올라가기","점심 먹고 10분 걷기","1시간마다 자리에서 일어나기"]});
+    plan.push({tag:"③ 마음",q:"올해 마음 쪽으로 챙길 것 하나를 고르세요.",opts:["올해 읽을 책 한 권 정하기","퇴근 후 알림 끄는 시간 정하기","거절하는 연습 올해 한 번"]});
   }
-  plan.push({tag:"③ 올해의 한 문장",q:"포스트잇에 붙일 한 문장입니다. 그대로 써도 되고 고쳐도 됩니다.",pre:"2027년의 나는 "+p.one});
+  plan.push({tag:"④ 올해의 한 문장",q:"포스트잇에 붙일 한 문장입니다. 그대로 써도 되고 고쳐도 됩니다.",pre:"2027년의 나는 "+p.one});
 
   document.getElementById('table').style.background=tb.c;
   document.getElementById('tnum').textContent=p.tb+'번 테이블';
@@ -514,7 +504,6 @@ function finish(){
     if(x.pre)inp.value=x.pre;
     w.appendChild(inp);ol.appendChild(w);
   });
-  document.getElementById('mission').textContent=curMission;
   step('s3');
 }
 
@@ -523,7 +512,7 @@ function planBlock(){
   for(var n=0;n<curPlanQ.length;n++){
     var el=document.getElementById('pin'+n),v=el?el.value.trim():'';
     if(v)filled++;
-    vals.push(curPlanQ[n].tag.replace(/^[①②③]\s*/,'')+': '+(v||'(비어 있음)'));
+    vals.push(curPlanQ[n].tag.replace(/^[①②③④]\s*/,'')+': '+(v||'(비어 있음)'));
   }
   var head='[내 올해 계획]\n'+vals.join('\n')+'\n\n';
   if(filled===0)head+='계획이 아직 비어 있습니다. 위 [나에 대해]를 보고 세 항목을 먼저 제안해 주세요. 제안한 뒤에 아래 작업을 이어서 해 주세요.\n\n';
@@ -541,8 +530,11 @@ document.getElementById('copy').addEventListener('click',function(){
    +(curEl?'- 타고난 기운: '+curEl.n+'\n':'')
    +(curMerge?'- 올해 조언: '+curMerge+'\n':'')
    +'- 플래닝 성향: '+curStyle.n+' ('+curStyle.d+')\n'
-   +'- 올해의 미션: '+curMission+'\n\n'
+   +'\n'
    +planBlock()
+   +'[참고 자료 - 있으면 아래에 붙여넣고, 없으면 이 칸은 지우세요]\n'
+   +'- 12월 year end conversion 결과:\n\n'
+   +'- 내 goal setting 초안 (1월 29일 제출):\n\n\n'
    +'[해줬으면 하는 것]\n'
    +'1. 내 Outlook에서 매주 또는 매월 반복되는 정기 회의 목록을 뽑아 주세요. '
    +'회의 이름, 요일, 시간만 있으면 됩니다. 통계나 비율은 내지 마세요.\n'
@@ -552,12 +544,38 @@ document.getElementById('copy').addEventListener('click',function(){
    +'4. 위에서 확인한 것과 내 약점을 같이 놓고, 내 계획이 현실적인지 봐 주세요. '
    +'시간이 안 나오면 무엇을 줄여야 하는지 구체적으로 짚어 주세요.\n'
    +'5. 계획을 '+curStyle.ask+'\n'
-   +'6. 분기 점검용으로 캘린더에 넣을 일정 제목과 날짜 후보 3개를 제안해 주세요.\n\n'
+   +'6. 분기 점검용으로 캘린더에 넣을 일정 제목과 날짜 후보 3개를 제안해 주세요.\n'
+   +'7. year end conversion 결과를 넣었다면, 올해 결과와 내년 목표가 이어지는지 봐 주세요. '
+   +'올해 잘된 것 중에 내년에 더 키울 것, 미흡했던 것 중에 내년에 다룰 것을 각각 짚어 주세요.\n'
+   +'8. goal setting 초안을 넣었다면, 제출용으로 문장을 다듬어 주세요. '
+   +'측정 가능한지, 빠진 항목이 없는지 같이 봐 주세요. 없는 내용을 지어내지는 마세요.\n\n'
    +'캘린더를 볼 수 없으면 1~3번은 건너뛰고 4번부터 해 주세요. '
    +'확인되지 않은 숫자는 추정하지 말고 "확인 불가"라고 적어 주세요.';
   navigator.clipboard.writeText(t).then(function(){
     btn.textContent='복사됐습니다. Copilot에 붙여넣으세요';btn.classList.add('done');
-    setTimeout(function(){btn.textContent='내 Copilot 프롬프트 복사하기';btn.classList.remove('done')},3500);
+    setTimeout(function(){btn.textContent='1. 업무 계획 프롬프트 복사';btn.classList.remove('done')},3500);
+  }).catch(function(){btn.textContent='복사가 안 됩니다. 길게 눌러 직접 복사해 주세요'});
+});
+document.getElementById('copy2').addEventListener('click',function(){
+  if(!cur)return;
+  var btn=this;
+  function val(n){var e=document.getElementById('pin'+n);return e?e.value.trim():''}
+  var bodyV=val(1),mindV=val(2);
+  var t='2027년에 지킬 생활 습관 두 가지를 루틴으로 만들어 주세요.\n\n'
+   +'- 몸: '+(bodyV||'(아직 안 정함. 추천해 주세요)')+'\n'
+   +'- 마음: '+(mindV||'(아직 안 정함. 추천해 주세요)')+'\n'
+   +(curEl?'- 참고로 제 성향은 '+curStyle.n+'('+curStyle.d+')입니다.\n':'')
+   +'\n[해줬으면 하는 것]\n'
+   +'1. 위 두 가지를 주 단위로 언제 하면 좋을지 요일과 시간대를 정해 주세요. '
+   +'제 캘린더를 볼 수 있으면 비어 있는 시간대로 잡아 주세요. 못 보면 일반적인 직장인 기준으로 제안해 주세요.\n'
+   +'2. 캘린더에 넣을 반복 일정 제목을 짧게 지어 주세요. 업무 일정과 헷갈리지 않게요.\n'
+   +'3. 한 달 뒤, 세 달 뒤에 스스로 점검할 질문을 하나씩 만들어 주세요.\n'
+   +'4. 작심삼일이 될 만한 지점과, 그때 어떻게 되돌아올지 한 줄로 알려 주세요.\n\n'
+   +'의학적 조언은 하지 마세요. 습관을 지키는 방법만 알려 주세요. '
+   +'목표를 과하게 잡지 말고, 제가 실제로 지킬 수 있는 수준으로 잡아 주세요.';
+  navigator.clipboard.writeText(t).then(function(){
+    btn.textContent='복사됐습니다. Copilot에 붙여넣으세요';btn.classList.add('done');
+    setTimeout(function(){btn.textContent='2. 몸·마음 루틴 프롬프트 복사';btn.classList.remove('done')},3500);
   }).catch(function(){btn.textContent='복사가 안 됩니다. 길게 눌러 직접 복사해 주세요'});
 });
 document.getElementById('again').addEventListener('click',function(){
