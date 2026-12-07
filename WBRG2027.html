@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>2027 나의 일 사주</title>
+<style>
+:root{
+ --blue:#024AD8;--black:#000000;--white:#FFFFFF;--gray:#F0F0F0;
+ --ps-a:#4C7683;--ps-b:#568392;--ps-c:#779CA8;
+ --ob-a:#E54747;--ob-b:#FF504F;--ob-c:#FF7272;
+ --mute:#808080;--line:#DCDCDC;--pc:#024AD8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--black);
+ font-family:"HP Forma DJR Office",Arial,Helvetica,"Malgun Gothic","맑은 고딕",sans-serif;
+ font-weight:400;min-height:100vh;padding:0 0 56px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
+b,strong{font-weight:500}
+.wrap{max-width:460px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--white);padding:34px 0 30px;margin-bottom:26px;border-bottom:3px solid var(--blue)}
+.hero .slash{position:absolute;top:0;right:-40px;height:118%;width:auto;pointer-events:none;object-fit:cover;object-position:left center;opacity:1}
+.hero .inner{position:relative;max-width:460px;margin:0 auto;padding:0 20px}
+.hero .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--blue);font-weight:500;margin-bottom:14px}
+.hero h1{font-size:31px;line-height:1.18}
+.hero p{color:var(--mute);font-size:13px;margin:14px 0 0;line-height:1.7;max-width:300px}
+.hero.hide{display:none}
+</style>
+<div class="hero" id="hero">
+  <div class="inner">
+    <div class="eyebrow">WBRG · NEW YEAR 2027</div>
+    <h1>2027<br>나의 일 사주</h1>
+    <p>타고난 기운과 내가 뛰는 포지션.<br>10문항, 1분이면 앉을 테이블이 나옵니다.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<style>
+.step{display:none}
+.step.on{display:block}
+.panel{background:var(--gray);border-radius:2px;padding:24px 20px;margin-bottom:16px}
+.panel h2{font-size:20px;margin-bottom:7px}
+.panel .sub{font-size:13px;color:#555;line-height:1.65;margin-bottom:18px}
+.bdate{display:flex;gap:8px}
+.bdate input{flex:1;min-width:0;padding:14px 12px;border-radius:2px;border:1px solid var(--line);background:var(--white);color:var(--black);font-family:inherit;font-size:16px;text-align:center}
+.bdate input::placeholder{color:#aaa}
+.bdate input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.priv{font-size:11.5px;color:var(--mute);margin-top:14px;line-height:1.65}
+.go{width:100%;margin-top:18px;padding:16px;border-radius:2px;border:0;background:var(--blue);color:var(--white);font-family:inherit;font-weight:500;font-size:15.5px;cursor:pointer}
+.go:active{opacity:.85}
+.err{color:var(--ob-a);font-size:12.5px;margin-top:10px;min-height:1em}
+.skip{display:block;width:100%;margin-top:6px;background:none;border:0;color:var(--mute);font-family:inherit;font-size:12.5px;cursor:pointer;padding:11px 0;text-decoration:underline}
+</style>
+<div class="step on" id="s1">
+  <div class="panel">
+    <h2>먼저 생년월일</h2>
+    <div class="sub">태어난 날의 천간(일간)으로 타고난 오행을 봅니다. 양력 기준입니다.</div>
+    <div class="bdate">
+      <input id="by" inputmode="numeric" maxlength="4" placeholder="1990" aria-label="년">
+      <input id="bm" inputmode="numeric" maxlength="2" placeholder="3" aria-label="월">
+      <input id="bd" inputmode="numeric" maxlength="2" placeholder="15" aria-label="일">
+    </div>
+    <div class="err" id="err"></div>
+    <div class="priv">입력값은 이 휴대폰 안에서만 계산됩니다. 어디에도 저장되거나 전송되지 않고, 결과 화면에 생년월일이나 띠는 표시되지 않습니다.</div>
+    <button class="go" id="go1">다음</button>
+    <button class="skip" id="skipb">생년월일 없이 포지션만 보기</button>
+  </div>
+</div>
+
+<style>
+.bar{height:3px;background:var(--gray);overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.q{display:none}
+.q.on{display:block}
+.qn{font-size:11px;color:var(--blue);letter-spacing:.14em;font-weight:500;margin-bottom:13px}
+.qt{font-size:19px;line-height:1.55;font-weight:500;margin:0 0 24px}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;padding:18px;border-radius:2px;border:1px solid var(--line);background:var(--white);color:var(--black);font-family:inherit;font-size:15.5px;line-height:1.5;cursor:pointer}
+.opt:active{background:var(--gray);border-color:var(--blue)}
+.back{margin-top:20px;background:none;border:0;color:var(--mute);font-family:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline}
+</style>
+<div class="step" id="s2">
+  <div class="bar"><i id="barfill"></i></div>
+  <div id="quiz"></div>
+</div>
+
+<style>
+.card{background:var(--white)}
+.pitchwrap{margin:0 0 22px}
+.pitch{width:100%;height:auto;display:block}
+.pm{fill:#B9C4C8}
+.pm.on{fill:var(--pc)}
+.pt{font-family:Arial,sans-serif;font-size:9px;fill:#fff;font-weight:500}
+.plabel{font-family:Arial,sans-serif;font-size:9px;fill:#555}
+.pname{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.badge{width:48px;height:48px;border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:13px;font-weight:500;flex:none}
+.pname h2{font-size:28px;line-height:1.15}
+.think{font-size:17px;line-height:1.6;padding:19px 17px;background:var(--gray);margin:0 0 20px;font-weight:500}
+.think .lbl{display:block;font-size:10.5px;letter-spacing:.1em;color:var(--mute);margin-bottom:10px;font-weight:500}
+.pdesc{font-size:15px;line-height:1.7;color:#333;margin:0 0 20px}
+.rows{display:grid;gap:0;margin-bottom:20px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line)}
+.row dt{font-size:12px;color:var(--mute)}
+.row dd{margin:0;font-size:14.5px;line-height:1.6}
+.warn{padding:15px 16px;background:var(--white);border-left:3px solid var(--ob-a);font-size:13.5px;line-height:1.6;color:#333;margin-bottom:26px}
+.warn b{color:var(--ob-a);font-weight:500;margin-right:5px}
+.sect{font-size:10.5px;letter-spacing:.14em;color:var(--blue);font-weight:500;margin-bottom:11px}
+.saju{padding:20px 18px;background:var(--gray);margin-bottom:16px}
+.saju .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.saju .ring{width:54px;height:54px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--white);flex:none;font-weight:500}
+.saju .ilgan{font-size:16px;line-height:1.4;font-weight:500}
+.saju .eln{font-size:11.5px;color:var(--mute);margin-top:3px}
+.saju .line{font-size:14px;line-height:1.7;color:#333}
+.merge{padding:20px 18px;border:1px solid var(--blue);margin-bottom:26px}
+.merge p{margin:0 0 12px;font-size:14.5px;line-height:1.75}
+.merge p:last-child{margin:0}
+.merge .yr{font-size:13.5px;color:#555;padding-top:12px;border-top:1px solid var(--line)}
+.table{text-align:center;padding:22px 16px;color:var(--white);margin-bottom:26px}
+.table .lbl{font-size:10.5px;letter-spacing:.16em;opacity:.9}
+.table .num{font-size:38px;line-height:1.15;margin:6px 0;font-weight:500}
+.table .sub{font-size:13px;opacity:.95;line-height:1.5}
+.table .of{font-size:11.5px;opacity:.8;margin-top:9px}
+.plan{padding:20px 18px;background:var(--gray);margin-bottom:16px}
+.plan .hint{font-size:12.5px;color:#555;margin-bottom:18px;line-height:1.6}
+.pitem{margin-bottom:20px}
+.pitem:last-child{margin-bottom:0}
+.ptag{font-size:10.5px;letter-spacing:.1em;color:var(--blue);font-weight:500;margin-bottom:5px}
+.pwhy{font-size:13px;line-height:1.55;color:#555;margin-bottom:11px}
+.chips{display:grid;gap:7px;margin-bottom:9px}
+.chip{text-align:left;padding:13px 14px;border-radius:2px;border:1px solid var(--line);background:var(--white);color:#333;font-family:inherit;font-size:14px;line-height:1.5;cursor:pointer}
+.chip:active{background:#e6e6e6}
+.chip.sel{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.edit{font-size:11.5px;color:var(--mute);margin-bottom:6px}
+.pitem input{width:100%;padding:13px;border-radius:2px;border:1px solid var(--line);background:var(--white);color:var(--black);font-family:inherit;font-size:14.5px}
+.pitem input::placeholder{color:#aaa}
+.pitem input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.mission{padding:16px;border-left:3px solid var(--ps-a);margin-bottom:20px}
+.mission .lbl{font-size:10.5px;letter-spacing:.1em;margin-bottom:8px;font-weight:500;color:var(--ps-a)}
+.mission p{margin:0;font-size:14.5px;line-height:1.6}
+.copy{width:100%;padding:16px;border-radius:2px;border:0;background:var(--blue);color:var(--white);font-family:inherit;font-size:14.5px;font-weight:500;cursor:pointer}
+.copy:active{opacity:.85}
+.copy.done{background:var(--ps-a)}
+.copyhint{font-size:12px;color:var(--mute);text-align:center;margin-top:10px;line-height:1.6}
+.again{width:100%;margin-top:18px;padding:15px;border-radius:2px;border:1px solid var(--line);background:var(--white);color:#555;font-family:inherit;font-size:14px;cursor:pointer}
+.foot{display:flex;align-items:center;gap:10px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+
+.foot span{color:var(--mute);font-size:10.5px;line-height:1.6}
+</style>
+<div class="step" id="s3">
+  <div class="card">
+    <div class="pitchwrap">
+      <svg class="pitch" viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="축구장 포지션">
+        <rect x="10" y="10" width="300" height="160" fill="#4C7683"/>
+        <g fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.3">
+          <rect x="10" y="10" width="300" height="160"/>
+          <line x1="160" y1="10" x2="160" y2="170"/>
+          <circle cx="160" cy="90" r="24"/>
+          <rect x="10" y="50" width="40" height="80"/>
+          <rect x="270" y="50" width="40" height="80"/>
+          <rect x="10" y="72" width="14" height="36"/>
+          <rect x="296" y="72" width="14" height="36"/>
+        </g>
+        <g id="marks">
+          <g data-p="GK"><circle class="pm" cx="30" cy="90" r="13"/><text class="pt" x="30" y="93.5" text-anchor="middle">GK</text></g>
+          <g data-p="DF"><circle class="pm" cx="78" cy="90" r="13"/><text class="pt" x="78" y="93.5" text-anchor="middle">DF</text></g>
+          <g data-p="MF"><circle class="pm" cx="150" cy="90" r="13"/><text class="pt" x="150" y="93.5" text-anchor="middle">MF</text></g>
+          <g data-p="WG"><circle class="pm" cx="208" cy="36" r="13"/><text class="pt" x="208" y="39.5" text-anchor="middle">WG</text></g>
+          <g data-p="FW"><circle class="pm" cx="266" cy="90" r="13"/><text class="pt" x="266" y="93.5" text-anchor="middle">FW</text></g>
+        </g>
+        <g data-p="CM" id="cmmark">
+          <rect x="126" y="180" width="68" height="26" fill="#F0F0F0"/>
+          <circle class="pm" cx="144" cy="193" r="9"/>
+          <text class="pt" x="144" y="196" text-anchor="middle" style="font-size:7.5px">TV</text>
+          <text class="plabel" x="158" y="196">중계석</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pname"><div class="badge" id="badge"></div><h2 id="posname"></h2></div>
+    <p class="think"><span class="lbl">대형 프로젝트가 떨어졌을 때 속마음</span><span id="think"></span></p>
+    <p class="pdesc" id="pdesc"></p>
+    <dl class="rows">
+      <div class="row"><dt>강점</dt><dd id="strength"></dd></div>
+      <div class="row"><dt>플래닝 성향</dt><dd id="pstyle"></dd></div>
+    </dl>
+    <div class="warn"><b>주의</b><span id="warn"></span></div>
+
+    <div id="sajuwrap">
+      <div class="sect">타고난 기운</div>
+      <div class="saju" id="sajubox">
+        <div class="top">
+          <div class="ring" id="ring"></div>
+          <div>
+            <div class="ilgan" id="ilgan"></div>
+            <div class="eln" id="elname"></div>
+          </div>
+        </div>
+        <div class="line" id="elline"></div>
+      </div>
+      <div class="merge" id="mergebox">
+        <p id="mergeline"></p>
+        <p class="yr" id="yrline"></p>
+      </div>
+    </div>
+
+    <div class="table" id="table">
+      <div class="lbl">앉을 자리</div>
+      <div class="num" id="tnum"></div>
+      <div class="sub" id="tsub"></div>
+      <div class="of" id="tof"></div>
+    </div>
+
+    <div class="sect">2027 PLANNING</div>
+    <div class="plan">
+      <div class="hint">내 포지션과 기운을 보고 뽑은 처방입니다. <b>더할 것 하나, 뺄 것 하나를 고르면</b> 올해의 한 문장이 완성되고, 그대로 Copilot 프롬프트에 들어갑니다.</div>
+      <div id="planlist"></div>
+    </div>
+    <div class="mission"><div class="lbl">2027 RANDOM MISSION</div><p id="mission"></p></div>
+    <button class="copy" id="copy">내 Copilot 프롬프트 복사하기</button>
+    <div class="copyhint">Copilot에 붙여넣으면 내 정기 회의를 뽑아 성향에 맞는 계획을 짜줍니다. 캘린더를 못 읽어도 계획 부분은 나옵니다.</div>
+  </div>
+  <button class="again" id="again">다시 하기</button>
+</div>
+
+<div class="foot">
+  <span>재미로 보는 결과입니다. 일주 계산은 양력 기준 60갑자이며, 명리 전문 풀이는 아닙니다.<br>WBRG 신년 모임용으로 만든 페이지입니다.</span>
+</div>
+
+</div>
+
+<script>
+var STEM=["갑","을","병","정","무","기","경","신","임","계"];
+var STEMH=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var BR=["자","축","인","묘","진","사","오","미","신","유","술","해"];
+var BRH=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var STEM_EL=["wood","wood","fire","fire","earth","earth","metal","metal","water","water"];
+var EL={
+ wood:{ch:"木",n:"목(木) 기운",c:"#4C7683",pq:"올해 새로 벌일 것 딱 하나만 고른다면?",cut:["새로 벌이는 일 하나 참기","안 될 것 같은 일 하나 접기","동시에 굴리는 일의 개수 줄이기"]},
+ fire:{ch:"火",n:"화(火) 기운",c:"#E54747",pq:"올해 속도를 늦춰야 할 일 하나는?",cut:["즉답하던 메시지에 한 박자 쉬기","상반기에 몰린 일정 하나 덜어내기","감정이 올라올 때 바로 답장하지 않기"]},
+ earth:{ch:"土",n:"토(土) 기운",c:"#779CA8",pq:"올해 내가 안 받쳐도 되는 일 하나는?",cut:["내가 안 받쳐도 되는 일 하나 놓기","다 참석하던 자리 하나 빠지기","올해 부탁 하나는 거절하기"]},
+ metal:{ch:"金",n:"금(金) 기운",c:"#000000",pq:"올해 끊어낼 것 하나는?",cut:["끝까지 다듬던 자료 하나 80%에서 보내기","혼자 결정하던 것 하나 같이 논의하기","내 기준에 조금 안 맞아도 넘어가 주기"]},
+ water:{ch:"水",n:"수(水) 기운",c:"#024AD8",pq:"머릿속에만 있는 것 중 올해 꺼내놓을 것 하나는?",cut:["머릿속에만 두던 것 하나 꺼내기","정리할 시간을 줄이고 먼저 말하기","혼자 판단하던 것 하나 물어보기"]}
+};
+var ILGAN=[
+ "곧게 뻗는 큰 나무. 방향이 정해지면 잘 안 꺾입니다.",
+ "유연한 풀과 덩굴. 돌아가더라도 끝까지 갑니다.",
+ "한낮의 태양. 드러나고 주목받는 자리가 어울립니다.",
+ "촛불과 등불. 은은하게 오래가고 집중이 깊습니다.",
+ "넓고 묵직한 산. 사람들이 기대는 쪽입니다.",
+ "곡식을 키우는 밭흙. 품이 넓고 실속을 챙깁니다.",
+ "단단한 쇠. 결단이 빠르고 밀어붙이는 힘이 있습니다.",
+ "세공된 보석. 정교하고 완성도에 민감합니다.",
+ "흐르는 큰 물. 시야가 넓고 융통성이 있습니다.",
+ "이슬과 비. 섬세하고 남들이 못 보는 걸 봅니다."
+];
+var YEAR2027={
+ wood:"2027 정미년(丁未)은 내가 기운을 내어주는 해입니다. 성과는 나는데 체력이 변수입니다.",
+ fire:"2027 정미년(丁未)은 나와 같은 결입니다. 확장이 쉬운 대신 경쟁도 같이 붙습니다.",
+ earth:"2027 정미년(丁未)이 나를 받쳐주는 해입니다. 도움이 들어오고 자리가 넓어집니다.",
+ metal:"2027 정미년(丁未)이 나를 단련시키는 해입니다. 압박은 있지만 끝나면 단단해집니다.",
+ water:"2027 정미년(丁未)을 내가 다스리는 해입니다. 주도권을 쥐기 좋습니다."
+};
+var MERGE={
+ wood:{FW:"벌이는 기운인데 끝내는 자리에 있습니다. 올해는 새로 벌이지 말고, 벌여둔 것 하나를 끝내는 해로 잡으세요.",
+  MF:"뻗는 기운에 연결하는 역할. 판을 키우기 좋은 해지만, 키운 판을 받칠 사람을 먼저 구해두세요.",
+  DF:"기운은 나아가려는데 역할은 막는 쪽입니다. 올해 한 번은 직접 치고 나가보세요.",
+  GK:"뻗는 기운이 수습하는 자리에 갇혔습니다. 불 끄는 일 말고 내가 세운 일을 하나 만드세요.",
+  WG:"기운과 역할이 같은 방향입니다. 가장 빨리 나가는 해인데, 벌인 것의 개수가 문제가 됩니다.",
+  CM:"뻗는 기운인데 관망하는 자리입니다. 보던 것 중 하나를 직접 해보는 게 맞습니다."},
+ fire:{FW:"기운과 역할이 같은 방향입니다. 성과는 확실한데, 상반기에 다 태우지 않도록 하세요.",
+  MF:"뜨거운 기운이 조율 자리에 있습니다. 밀어붙이기보다 속도를 조절해 주는 쪽에서 평가가 납니다.",
+  DF:"기운은 앞으로, 역할은 뒤에서. 리스크를 지적하는 데서 끝내지 말고 대안까지 같이 내세요.",
+  GK:"빠른 기운에 수습 역할이라 올해 제일 바쁩니다. 안 받을 일을 정하지 않으면 한 해가 다 갑니다.",
+  WG:"불에 기름입니다. 시작은 압도적인데, 마무리할 사람을 옆에 붙여두세요.",
+  CM:"기운은 드러나고 싶은데 자리는 뒤입니다. 올해 한 번은 직접 발표하는 자리에 서보세요."},
+ earth:{FW:"묵직한 기운에 해결사 역할. 맡기는 사람이 늘어나는 해라, 넘길 일을 정해두지 않으면 과부하가 옵니다.",
+  MF:"기운과 역할이 같은 방향입니다. 중심에 설 일이 많아지는데, 모든 자리에 다 있을 필요는 없습니다.",
+  DF:"안정 위에 안정입니다. 지키는 건 잘 되는데, 새로 시도한 게 하나도 없을 위험이 있습니다.",
+  GK:"받치는 기운에 막는 역할이라 신뢰는 쌓입니다. 쌓인 신뢰를 내 성과로 바꿔 말하는 연습을 하세요.",
+  WG:"안정된 기운에 돌파 역할. 무리한 확장보다 한 라인만 깊게 파는 게 맞습니다.",
+  CM:"받치는 기운에 관망 자리. 의견을 묻기 전에 먼저 말하는 쪽으로 한 발 나오세요."},
+ metal:{FW:"기운과 역할이 같은 방향입니다. 끝내는 힘이 가장 강한데, 혼자 끝내면 아무도 모릅니다.",
+  MF:"결단하는 기운에 조율 역할. 애매하게 끌던 안건을 정리하는 데서 성과가 납니다.",
+  DF:"정리하는 기운에 방어 역할. 리스크 관리는 최상인데, 공개하는 타이밍이 늘 늦습니다.",
+  GK:"단단한 기운에 수습 역할. 터진 뒤가 아니라 터지기 전에 쓸 장치를 하나 만드세요.",
+  WG:"끊는 기운에 벌이는 역할이라 안에서 부딪힙니다. 시작할 것과 접을 것을 같은 날 정하세요.",
+  CM:"정리하는 기운에 분석 자리. 본 것을 문서로 남기면 그게 그대로 성과가 됩니다."},
+ water:{FW:"깊은 기운에 마무리 역할. 결과 자체보다 그 과정을 설명하는 데서 인정받습니다.",
+  MF:"넓게 보는 기운에 연결 역할이라 궁합이 좋습니다. 구조를 바꾸는 제안을 하기 좋은 해입니다.",
+  DF:"신중한 기운에 신중한 역할. 보는 눈은 최고인데, 말하지 않으면 없는 것과 같습니다.",
+  GK:"흐르는 기운에 막는 역할. 즉시 대응보다 패턴을 찾아 근본을 고치는 쪽이 맞습니다.",
+  WG:"깊은 기운에 돌파 역할. 남들이 안 보는 쪽으로 치고 나갈 때 가장 잘 풀립니다.",
+  CM:"기운과 자리가 같은 방향입니다. 가장 정확하게 보는 사람인데, 그 말을 들을 사람은 본인이 찾아야 합니다."}
+};
+var Q=[
+ {t:"금요일 저녁 6시. 월요일 아침 보고용 자료를 새로 만들라는 연락이 왔다.",a:["주말 일정표부터 짠다","일단 노트북부터 연다"]},
+ {t:"예산도 인력도 없는 프로젝트의 오너가 됐다.",a:["안 되는 이유를 정리해서 먼저 올린다","되는 것부터 일단 시작한다"]},
+ {t:"내 담당도 아닌 일에서 사고가 터졌는데, 원인을 아는 사람이 나뿐이다.",a:["조용히 내가 먼저 고쳐본다","바로 단톡에 올린다"]},
+ {t:"회식 자리. 옆자리에 한 번도 말 섞어본 적 없는 임원이 앉았다.",a:["조용히 밥만 먹는다","먼저 말을 건다"]},
+ {t:"내일 아침 발표인데 데이터에 구멍이 하나 보인다.",a:["밤을 새워서 메우고 간다","구멍을 먼저 밝히고 그대로 간다"]},
+ {t:"상사가 '대충이라도 좋으니 지금 보내줘'라고 했다.",a:["그래도 다듬어서 보낸다","진짜 대충 보낸다"]},
+ {t:"연말 평가 시즌. 올해 내가 한 일을 정리해서 내라고 한다.",a:["숫자까지 정리해서 제출한다","뭘 했는지부터 기억이 안 난다"]},
+ {t:"회의가 30분째 산으로 가고 있다.",a:["내가 끊고 정리한다","끝날 때까지 기다린다"]},
+ {t:"새 시스템이 도입됐는데 교육은 없다.",a:["매뉴얼 찾거나 아는 사람에게 물어본다","일단 눌러본다"]},
+ {t:"새해 첫 출근날, 올해 계획을 세우라고 한다.",a:["월별 마일스톤까지 다 적는다","키워드 세 개면 충분하다"]}
+];
+var POS={
+ FW:{n:"공격수",ab:"FW",c:"#E54747",tb:1,
+  think:"다른 사람 손 타기 전에 내가 다 끝내야겠다",
+  d:"결과로 증명하는 사람. 맡기면 조용히 끝나 있고, 숫자로 돌아옵니다.",
+  s:"마무리. 일을 끝까지 들고 갑니다",
+  w:"패스는 거의 안 줍니다. 캘린더는 비어 보이는데 실제로는 꽉 차 있습니다.",
+  add:["올해 한 건은 통째로 남에게 넘기기","내 성과를 분기에 한 번은 공개된 자리에서 말하기","혼자 하던 일 하나에 파트너 붙이기"],
+  one:"혼자 끝내기보다 같이 끝내는 해"},
+ MF:{n:"미드필더",ab:"MF",c:"#024AD8",tb:2,
+  think:"오너랑 R&R부터 안 정하면 이거 한 발짝도 못 나간다",
+  d:"판을 읽고 연결하는 사람. 공도 사람도 여기를 거쳐 갑니다.",
+  s:"복잡한 일을 돌아가게 만듭니다",
+  w:"회의를 줄이자는 회의를 잡을 수 있습니다.",
+  add:["정기 회의 하나 없애거나 참석 그만두기","조율만 하던 일 하나를 직접 맡아보기","판 짜는 역할 하나를 다른 사람에게 넘기기"],
+  one:"판을 짜기보다 하나를 직접 맡는 해"},
+ DF:{n:"수비수",ab:"DF",c:"#000000",tb:3,
+  think:"이거 지금 이대로 가면 3월에 100% 터진다. 나는 분명히 말했다",
+  d:"사고가 나기 전에 먼저 보이는 사람. 일정과 리스크를 같이 봅니다.",
+  s:"리스크를 가장 먼저 발견합니다",
+  w:"계획이 완벽해질 때까지 아무도 그 계획의 존재를 모릅니다.",
+  add:["완성 안 된 상태로 한 번 공유해보기","리스크를 지적할 때 대안 하나 같이 내기","분기에 한 번은 내가 먼저 제안하기"],
+  one:"완성보다 공개가 먼저인 해"},
+ GK:{n:"골키퍼",ab:"GK",c:"#4C7683",tb:4,
+  think:"다들 신나 보이네. 저거 터지면 결국 나한테 온다",
+  d:"급한 불을 가장 빨리 끄는 사람. 터졌을 때 제일 먼저 찾게 됩니다.",
+  s:"순간 대응력",
+  w:"급한 일이 하나도 없으면 오히려 불안해집니다.",
+  add:["급하지 않지만 중요한 일 하나에 시간 고정 배정","반복되는 사고를 미리 막는 장치 하나 만들기","올해 안 받을 일의 기준 정해두기"],
+  one:"불 끄기보다 불을 막는 해"},
+ WG:{n:"윙어",ab:"WG",c:"#FF7272",tb:5,
+  think:"계획은 하면서 세우는 거지. 일단 지르자",
+  d:"멈춰 있던 판을 움직이는 사람. 시작은 대체로 여기서 납니다.",
+  s:"시작을 만듭니다",
+  w:"올해 시작한 일의 개수를 세어본 적이 없습니다.",
+  add:["작년부터 끌고 온 일 하나 올해 안에 끝내기","새로 시작할 때 마무리할 사람 먼저 정하기","벌여놓은 일 목록을 분기마다 한 번 세어보기"],
+  one:"벌이기보다 끝내는 해"},
+ CM:{n:"해설위원",ab:"TV",c:"#779CA8",tb:6,
+  think:"오 재밌겠다. 누가 맡는지 보자. 나만 아니면 돼",
+  d:"판을 가장 정확히 읽는 사람. 다만 그라운드에는 안 들어갑니다. 상황 파악은 이 사람이 제일 빠릅니다.",
+  s:"흐름을 읽는 눈. 물어보면 다 알고 있습니다",
+  w:"리더 시켜준다고 하면 도망갑니다.",
+  add:["올해 한 번은 먼저 손 들고 맡아보기","보고만 있던 것 하나를 문서로 남기기","회의에서 먼저 의견 꺼내기, 분기 1회"],
+  one:"보기만 하기보다 한 번 뛰는 해"}
+};
+var POSKEYS=["FW","MF","DF","GK","WG","CM"];
+var SCORE=[[{"DF":2,"MF":1},{"FW":2,"WG":1,"GK":2}],[{"DF":2,"CM":1,"MF":1},{"WG":2,"FW":1}],[{"FW":2,"GK":2},{"MF":1,"CM":3,"WG":1}],[{"CM":2,"DF":1,"FW":1},{"MF":2,"WG":1}],[{"DF":2,"FW":1,"GK":1},{"WG":1,"MF":2,"CM":2}],[{"DF":2,"GK":4,"CM":1},{"WG":2,"FW":1,"MF":2}],[{"DF":2,"FW":1,"MF":2},{"WG":3,"CM":1}],[{"MF":2,"FW":3},{"CM":2,"GK":1,"DF":1}],[{"DF":1,"GK":2},{"WG":2,"FW":1,"CM":1}]];
+var STYLE={
+ D:{n:"디테일형",d:"월별로 쪼개야 직성이 풀리는 쪽",
+  ask:"월 단위 체크리스트로 만들어 주세요. 항목마다 마감일과 '완료' 판단 기준을 한 줄씩 붙여 주세요. 항목이 너무 많아지면 제가 지치니까 한 달에 3개를 넘기지 마세요."},
+ B:{n:"큰그림형",d:"키워드 몇 개면 충분한 쪽",
+  ask:"분기별로 딱 한 문장씩, 총 4문장으로 만들어 주세요. 세부 할 일 목록은 넣지 마세요. 대신 각 분기 시작 주에 스스로에게 던질 질문을 하나씩 붙여 주세요."}
+};
+var TABLE={
+ 1:{s:"공격수 테이블",c:"#E54747",of:5},
+ 2:{s:"미드필더 테이블",c:"#024AD8",of:6},
+ 3:{s:"수비수 테이블",c:"#000000",of:4},
+ 4:{s:"골키퍼 테이블",c:"#4C7683",of:3},
+ 5:{s:"윙어 테이블",c:"#FF7272",of:1},
+ 6:{s:"해설위원 테이블",c:"#779CA8",of:2}
+};
+var MISSION=[
+"아직 같이 일해본 적 없는 사람과 점심 한 번",
+"회의에서 질문 먼저 던지기, 올해 3번",
+"고마웠던 사람에게 메시지 보내기",
+"안 가본 층에 가서 커피 마시기",
+"새로 배운 것 하나를 팀에 공유하기",
+"1년 동안 안 쓴 물건 10개 비우기",
+"다른 팀 사람에게 그 팀 일 물어보기",
+"칭찬은 한 번쯤 공개된 자리에서",
+"올해 한 번은 먼저 손 들고 맡아보기",
+"점심시간에 밖으로 10분 걷기, 주 1회",
+"평소 안 쓰던 도구 하나 업무에 써보기",
+"같은 테이블 사람 이름 다 외우고 가기"
+];
+
+function dayPillar(y,m,d){
+  var days=Math.floor(Date.UTC(y,m-1,d)/86400000);
+  var off=days+2440588-11;
+  return {stem:((off%10)+10)%10,branch:((off%12)+12)%12};
+}
+function step(n){
+  ["s1","s2","s3"].forEach(function(id){document.getElementById(id).classList.remove('on')});
+  document.getElementById(n).classList.add('on');
+  document.getElementById('hero').style.display=(n==="s3")?"none":"";
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+var birth=null,ans=[],qi=0,cur=null,curEl=null,curStyle=null,curMission='',curMerge='',curPlanQ=[];
+
+document.getElementById('go1').addEventListener('click',function(){
+  var y=parseInt(document.getElementById('by').value,10),
+      m=parseInt(document.getElementById('bm').value,10),
+      d=parseInt(document.getElementById('bd').value,10),
+      e=document.getElementById('err');
+  if(!y||!m||!d||y<1930||y>2020||m<1||m>12||d<1||d>31){e.textContent='생년월일을 다시 확인해 주세요.';return}
+  var t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCFullYear()!==y||t.getUTCMonth()!==m-1||t.getUTCDate()!==d){e.textContent='없는 날짜입니다.';return}
+  e.textContent='';birth={y:y,m:m,d:d};step('s2');
+});
+document.getElementById('skipb').addEventListener('click',function(){birth=null;step('s2')});
+
+var quiz=document.getElementById('quiz');
+Q.forEach(function(q,n){
+  var el=document.createElement('div');el.className='q';el.id='q'+n;
+  var h='<div class="qn">Q'+(n+1)+' / '+Q.length+'</div><p class="qt">'+q.t+'</p><div class="opts">';
+  q.a.forEach(function(a,ai){h+='<button class="opt" data-q="'+n+'" data-a="'+ai+'">'+a+'</button>'});
+  h+='</div>';
+  if(n>0)h+='<button class="back" data-back="'+n+'">이전</button>';
+  el.innerHTML=h;quiz.appendChild(el);
+});
+function showQ(n){
+  var c=quiz.querySelector('.q.on');if(c)c.classList.remove('on');
+  document.getElementById('q'+n).classList.add('on');
+  document.getElementById('barfill').style.width=(n/Q.length*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+showQ(0);
+quiz.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.back!==undefined){qi=+b.dataset.back-1;showQ(qi);return}
+  ans[+b.dataset.q]=+b.dataset.a;
+  qi++;
+  if(qi<Q.length){showQ(qi)}else{finish()}
+});
+
+function finish(){
+  var seed=ans.join(''),h=0;for(var k=0;k<seed.length;k++)h=(h*31+seed.charCodeAt(k))>>>0;
+  var sc={};POSKEYS.forEach(function(q){sc[q]=0});
+  for(var qn=0;qn<SCORE.length;qn++){var o=SCORE[qn][ans[qn]];for(var q in o)sc[q]+=o[q]}
+  var mx=-1;POSKEYS.forEach(function(q){if(sc[q]>mx)mx=sc[q]});
+  var tied=POSKEYS.filter(function(q){return sc[q]===mx});
+  var pk=tied.length===1?tied[0]:tied[h%tied.length];
+  var p=POS[pk],tb=TABLE[p.tb];cur=p;
+  curStyle=STYLE[ans[9]===0?'D':'B'];
+  curMission=MISSION[h%MISSION.length];
+
+  document.documentElement.style.setProperty('--pc',p.c);
+  var ms=document.querySelectorAll('[data-p]');
+  for(var j=0;j<ms.length;j++){
+    var g=ms[j],isCM=g.getAttribute('data-p')==='CM',on=g.getAttribute('data-p')===pk,c=g.querySelector('.pm');
+    if(on){c.classList.add('on');c.setAttribute('r',isCM?'11':'18')}
+    else{c.classList.remove('on');c.setAttribute('r',isCM?'9':'13')}
+  }
+
+  var badge=document.getElementById('badge');badge.textContent=p.ab;badge.style.background=p.c;
+  document.getElementById('posname').textContent=p.n;
+  document.getElementById('think').textContent='"'+p.think+'"';
+  document.getElementById('pdesc').textContent=p.d;
+  document.getElementById('strength').textContent=p.s;
+  document.getElementById('pstyle').textContent=curStyle.n+' - '+curStyle.d;
+  document.getElementById('warn').textContent=p.w;
+
+  var plan=[{tag:"① 올해 더할 것",q:"내 포지션 처방입니다. 하나 고르세요.",opts:p.add}];
+  if(birth){
+    var dp=dayPillar(birth.y,birth.m,birth.d),e=STEM_EL[dp.stem],el=EL[e];curEl=el;curMerge=MERGE[e][pk];
+    document.getElementById('sajuwrap').style.display='';
+    var ring=document.getElementById('ring');ring.textContent=el.ch;ring.style.background=el.c;
+    document.getElementById('ilgan').textContent='일간 '+STEM[dp.stem]+'('+STEMH[dp.stem]+') · 일주 '+STEM[dp.stem]+BR[dp.branch]+'('+STEMH[dp.stem]+BRH[dp.branch]+')';
+    document.getElementById('elname').textContent='타고난 '+el.n;
+    document.getElementById('elline').textContent=ILGAN[dp.stem];
+    document.getElementById('mergeline').textContent=curMerge;
+    document.getElementById('yrline').textContent=YEAR2027[e];
+    plan.push({tag:"② 올해 뺄 것",q:"타고난 "+el.n+"에 맞춘 처방입니다. 하나 고르세요.",opts:el.cut});
+  }else{
+    document.getElementById('sajuwrap').style.display='none';
+    curEl=null;curMerge='';
+    plan.push({tag:"② 올해 뺄 것",q:"더하기만 하면 계획은 안 지켜집니다. 하나 고르세요.",opts:["동시에 굴리는 일의 개수 줄이기","다 참석하던 자리 하나 빠지기","올해 부탁 하나는 거절하기"]});
+  }
+  plan.push({tag:"③ 올해의 한 문장",q:"포스트잇에 붙일 한 문장입니다. 그대로 써도 되고 고쳐도 됩니다.",pre:"2027년의 나는 "+p.one});
+
+  document.getElementById('table').style.background=tb.c;
+  document.getElementById('tnum').textContent=p.tb+'번 테이블';
+  document.getElementById('tsub').textContent=tb.s;
+  document.getElementById('tof').textContent='자리가 차 있으면 '+tb.of+'번 테이블로';
+
+  var ol=document.getElementById('planlist');ol.innerHTML='';
+  curPlanQ=plan;
+  plan.forEach(function(x,n){
+    var w=document.createElement('div');w.className='pitem';
+    var tg=document.createElement('div');tg.className='ptag';tg.textContent=x.tag;
+    var wy=document.createElement('div');wy.className='pwhy';wy.textContent=x.q;
+    w.appendChild(tg);w.appendChild(wy);
+    if(x.opts){
+      var box=document.createElement('div');box.className='chips';
+      x.opts.forEach(function(o){
+        var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o;
+        b.addEventListener('click',function(){
+          var sibs=box.querySelectorAll('.chip');
+          for(var z=0;z<sibs.length;z++)sibs[z].classList.remove('sel');
+          b.classList.add('sel');
+          document.getElementById('pin'+n).value=o;
+        });
+        box.appendChild(b);
+      });
+      w.appendChild(box);
+      var ed=document.createElement('div');ed.className='edit';ed.textContent='고르면 아래에 들어갑니다. 직접 고쳐도 됩니다.';
+      w.appendChild(ed);
+    }
+    var inp=document.createElement('input');inp.id='pin'+n;inp.className='pin';
+    inp.placeholder=x.opts?'위에서 하나 고르거나 직접 쓰기':'한 문장';
+    if(x.pre)inp.value=x.pre;
+    w.appendChild(inp);ol.appendChild(w);
+  });
+  document.getElementById('mission').textContent=curMission;
+  step('s3');
+}
+
+function planBlock(){
+  var vals=[],filled=0;
+  for(var n=0;n<curPlanQ.length;n++){
+    var el=document.getElementById('pin'+n),v=el?el.value.trim():'';
+    if(v)filled++;
+    vals.push(curPlanQ[n].tag.replace(/^[①②③]\s*/,'')+': '+(v||'(비어 있음)'));
+  }
+  var head='[내 올해 계획]\n'+vals.join('\n')+'\n\n';
+  if(filled===0)head+='계획이 아직 비어 있습니다. 위 [나에 대해]를 보고 세 항목을 먼저 제안해 주세요. 제안한 뒤에 아래 작업을 이어서 해 주세요.\n\n';
+  else if(filled<curPlanQ.length)head+='비어 있는 항목은 위 [나에 대해]를 보고 대신 제안해 주세요.\n\n';
+  return head;
+}
+document.getElementById('copy').addEventListener('click',function(){
+  if(!cur)return;
+  var btn=this;
+  var t='내 2027년 업무 계획을 같이 세워 주세요.\n\n'
+   +'[나에 대해]\n'
+   +'- 업무 포지션: '+cur.n+' ('+cur.d+')\n'
+   +'- 강점: '+cur.s+'\n'
+   +'- 약점: '+cur.w+'\n'
+   +(curEl?'- 타고난 기운: '+curEl.n+'\n':'')
+   +(curMerge?'- 올해 조언: '+curMerge+'\n':'')
+   +'- 플래닝 성향: '+curStyle.n+' ('+curStyle.d+')\n'
+   +'- 올해의 미션: '+curMission+'\n\n'
+   +planBlock()
+   +'[해줬으면 하는 것]\n'
+   +'1. 내 Outlook에서 매주 또는 매월 반복되는 정기 회의 목록을 뽑아 주세요. '
+   +'회의 이름, 요일, 시간만 있으면 됩니다. 통계나 비율은 내지 마세요.\n'
+   +'2. 그 목록만 보고, 내 한 주가 어디에 고정으로 묶여 있는지 두 줄로 정리해 주세요.\n'
+   +'3. 앞으로 2주 캘린더에서 2시간 이상 연속으로 비어 있는 시간대를 찾아 주세요. '
+   +'없으면 없다고 말해 주세요. 추측해서 만들어내지 마세요.\n'
+   +'4. 위에서 확인한 것과 내 약점을 같이 놓고, 내 계획이 현실적인지 봐 주세요. '
+   +'시간이 안 나오면 무엇을 줄여야 하는지 구체적으로 짚어 주세요.\n'
+   +'5. 계획을 '+curStyle.ask+'\n'
+   +'6. 분기 점검용으로 캘린더에 넣을 일정 제목과 날짜 후보 3개를 제안해 주세요.\n\n'
+   +'캘린더를 볼 수 없으면 1~3번은 건너뛰고 4번부터 해 주세요. '
+   +'확인되지 않은 숫자는 추정하지 말고 "확인 불가"라고 적어 주세요.';
+  navigator.clipboard.writeText(t).then(function(){
+    btn.textContent='복사됐습니다. Copilot에 붙여넣으세요';btn.classList.add('done');
+    setTimeout(function(){btn.textContent='내 Copilot 프롬프트 복사하기';btn.classList.remove('done')},3500);
+  }).catch(function(){btn.textContent='복사가 안 됩니다. 길게 눌러 직접 복사해 주세요'});
+});
+document.getElementById('again').addEventListener('click',function(){
+  ans=[];qi=0;cur=null;birth=null;
+  document.getElementById('by').value='';document.getElementById('bm').value='';document.getElementById('bd').value='';
+  showQ(0);step('s1');
+});
+</script>
+</body>
+</html>
